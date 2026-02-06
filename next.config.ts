@@ -1,7 +1,7 @@
-import type {NextConfig} from 'next';
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: 'export', // WAJIB: Agar menghasilkan folder 'out' (HTML statis)
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
+    unoptimized: true, // WAJIB: Karena Apache tidak bisa memproses optimasi gambar Next.js otomatis
     remotePatterns: [
       {
         protocol: 'https',
